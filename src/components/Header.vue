@@ -10,6 +10,7 @@ import { useFeedStore } from '@/stores/feed';
 import { useRoute } from 'vue-router';
 import { postPayReady } from '@/services/payService';
 
+
 const route = useRoute();
 const feedStore = useFeedStore();
 const authenticationStore = useAuthenticationStore();
@@ -65,7 +66,7 @@ const buy = async () => {
     if(res.status === 200) {
         const data = res.data.result;
 
-        window.location.href = data.next_redirect_pc_url;
+        window.location.href = data.next_redirect_pc_url; // 노란색 화면이 뜸. 카카오결제창
     }
 }
 
